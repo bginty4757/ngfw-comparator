@@ -42,6 +42,16 @@
 //   Unchanged: Fortinet, WatchGuard and SonicWall lineups verified current as of
 //             Oct 2026 (latest launches - FortiGate 3500G/400G May 2026, Firebox
 //             M4850/M5850/M6850 Jun 2026, SonicWall Gen 8 - are already present).
+//
+// HARDWARE SWEEP - 2026-12-01
+//   Sophos:   Added XGS 2380 / 3380 / 4580 / 5580 (1U, launched 4 Nov 2026 with
+//             SFOS v23). Existing Gen 1 1U entries NOT changed - see open item.
+//   Open:     sophos.com 1U page now shows different TLS / Threat Protection / port
+//             figures for XGS 2100-4500 than the 2026-10-31 values (e.g. XGS 4500
+//             threat 34,750 vs 31,850). Needs a deliberate re-base, not a drive-by.
+//   Skipped:  WatchGuard Firebox T175 (GA 2026) - official datasheet publishes no
+//             readable figures; reseller numbers unverified. Add once sourced.
+//   No other launches since Oct 31 for Fortinet, Palo Alto, Meraki, SonicWall.
 // ─────────────────────────────────────────────────────────────────────────────
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -290,6 +300,69 @@ const APPLIANCES = [
     moduleOptions: "Flexi Port modules (high-density)", wifi: "None",
     ha: true, redundantPower: true, formFactorDetail: "1U Long (dual SSD RAID)",
     notes: "Dual-CPU + Marvell NPU ECC RAM. Dual SSD RAID. FW = HTTP 512KB no security. IPS/Threat/TLS with Xstream DPI.",
+    datasheet: "https://www.sophos.com/en-us/products/next-gen-firewall/xgs-1u-distributed-edge-firewalls",
+  },
+  // ── SOPHOS XGS – 1U Rackmount (2026 refresh) ─────────────────────────────
+  // Launched 4 Nov 2026 alongside SFOS v23. Complements (does not replace) the
+  // Gen 1 1U line. Performance: sophos.com /xgs-1u-distributed-edge-firewalls.
+  // Part numbers, sessions, storage and CPU/NPU detail are not on sophos.com -
+  // taken from Avanet (Sophos reseller) citing the Sophos 1U tech specs of
+  // 3 Nov 2026; Avanet matched sophos.com on every overlapping figure.
+  // Tier follows the existing 1U convention: 1U Short = midmarket, 1U Long = enterprise.
+  {
+    id: "xgs-2380", vendor: "sophos", model: "XGS 2380", partNumber: "XG238000ZZPCEK",
+    tier: "midmarket", formFactor: "1u", gen: "Gen 2026",
+    fwThroughput: 59800, rfc2544: false,
+    fwMethod: "HTTP 512KB, no security",
+    ipsThroughput: 26000, tlsInspection: 8000,
+    threatProtection: 23300, ipsecVPN: 48500,
+    maxSessions: 8000000,
+    ports: "8x 2.5GE RJ45, 2x 10GE SFP+, 2x SFP", expansionSlots: 1,
+    moduleOptions: "Flexi Port modules (up to 20 ports)", wifi: "None",
+    ha: true, redundantPower: true, formFactorDetail: "1U Short (optional internal 2nd PSU)",
+    notes: "Single Intel x86 CPU with reserved Xstream FastPath cores (no separate flow processor). 16 GB DDR5, 128 GB NVMe. NGFW 20 Gbps, FW IMIX 30 Gbps, 420K new conn/s. Launched Nov 2026.",
+    datasheet: "https://www.sophos.com/en-us/products/next-gen-firewall/xgs-1u-distributed-edge-firewalls",
+  },
+  {
+    id: "xgs-3380", vendor: "sophos", model: "XGS 3380", partNumber: "XG338000ZZPCEK",
+    tier: "midmarket", formFactor: "1u", gen: "Gen 2026",
+    fwThroughput: 80000, rfc2544: false,
+    fwMethod: "HTTP 512KB, no security",
+    ipsThroughput: 32000, tlsInspection: 9500,
+    threatProtection: 32000, ipsecVPN: 74000,
+    maxSessions: 16600000,
+    ports: "8x 2.5GE RJ45, 2x 10GE SFP+, 2x 25GE SFP28", expansionSlots: 1,
+    moduleOptions: "Flexi Port modules (up to 20 ports)", wifi: "None",
+    ha: true, redundantPower: true, formFactorDetail: "1U Short (optional internal 2nd PSU)",
+    notes: "Single Intel x86 CPU with reserved Xstream FastPath cores (no separate flow processor). 32 GB DDR5, 256 GB NVMe. NGFW 26 Gbps, FW IMIX 35 Gbps, 500K new conn/s. Launched Nov 2026.",
+    datasheet: "https://www.sophos.com/en-us/products/next-gen-firewall/xgs-1u-distributed-edge-firewalls",
+  },
+  {
+    id: "xgs-4580", vendor: "sophos", model: "XGS 4580", partNumber: "XG458000ZZPCEK",
+    tier: "enterprise", formFactor: "1u", gen: "Gen 2026",
+    fwThroughput: 105000, rfc2544: false,
+    fwMethod: "HTTP 512KB, no security",
+    ipsThroughput: 38500, tlsInspection: 12000,
+    threatProtection: 45000, ipsecVPN: 97000,
+    maxSessions: 17200000,
+    ports: "8x 2.5GE RJ45, 4x 25GE SFP28", expansionSlots: 2,
+    moduleOptions: "Flexi Port modules (up to 28 ports) incl. new 1x 40GE QSFP+ and 2x 10GE fiber bypass", wifi: "None",
+    ha: true, redundantPower: true, formFactorDetail: "1U Long (dual NVMe SW RAID-1, optional internal 2nd PSU)",
+    notes: "AMD x86 CPU + Marvell Octeon CN9670 Xstream Flow Processor. 32 GB DDR5 + 8 GB ECC NPU RAM. NGFW 35 Gbps, FW IMIX 37 Gbps, 700K new conn/s. Launched Nov 2026.",
+    datasheet: "https://www.sophos.com/en-us/products/next-gen-firewall/xgs-1u-distributed-edge-firewalls",
+  },
+  {
+    id: "xgs-5580", vendor: "sophos", model: "XGS 5580", partNumber: "XG558000ZZPCEK",
+    tier: "enterprise", formFactor: "1u", gen: "Gen 2026",
+    fwThroughput: 112500, rfc2544: false,
+    fwMethod: "HTTP 512KB, no security",
+    ipsThroughput: 48000, tlsInspection: 16000,
+    threatProtection: 58000, ipsecVPN: 105000,
+    maxSessions: 35000000,
+    ports: "8x 2.5GE RJ45, 4x 25GE SFP28", expansionSlots: 2,
+    moduleOptions: "Flexi Port modules (up to 28 ports) incl. new 1x 40GE QSFP+ and 2x 10GE fiber bypass", wifi: "None",
+    ha: true, redundantPower: true, formFactorDetail: "1U Long (dual NVMe SW RAID-1, redundant PSU included)",
+    notes: "AMD x86 CPU + Marvell Octeon CN9670 Xstream Flow Processor. 64 GB DDR5 + 16 GB ECC NPU RAM. NGFW 44 Gbps, FW IMIX 52 Gbps, 775K new conn/s. 1U box out-performing the 2U XGS 5500 on threat protection. Launched Nov 2026.",
     datasheet: "https://www.sophos.com/en-us/products/next-gen-firewall/xgs-1u-distributed-edge-firewalls",
   },
   // ── SOPHOS XGS – 2U Rackmount ────────────────────────────────────────────
