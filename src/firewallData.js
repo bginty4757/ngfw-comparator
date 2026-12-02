@@ -45,10 +45,12 @@
 //
 // HARDWARE SWEEP - 2026-12-01
 //   Sophos:   Added XGS 2380 / 3380 / 4580 / 5580 (1U, launched 4 Nov 2026 with
-//             SFOS v23). Existing Gen 1 1U entries NOT changed - see open item.
-//   Open:     sophos.com 1U page now shows different TLS / Threat Protection / port
-//             figures for XGS 2100-4500 than the 2026-10-31 values (e.g. XGS 4500
-//             threat 34,750 vs 31,850). Needs a deliberate re-base, not a drive-by.
+//             SFOS v23).
+//   Sophos:   XGS 2100-4500 re-based on the current sophos.com 1U table: TLS and
+//             Threat Protection raised on every model (e.g. 4500 threat 31,850 ->
+//             34,750; 4300 TLS 8,000 -> 9,000) and fixed ports corrected - the old
+//             strings overstated built-in ports (4300/4500 have no fixed SFP28;
+//             2100/2300 have no fixed SFP+). FW, IPS and IPsec were unchanged.
 //   Skipped:  WatchGuard Firebox T175 (GA 2026) - official datasheet publishes no
 //             readable figures; reseller numbers unverified. Add once sourced.
 //   No other launches since Oct 31 for Fortinet, Palo Alto, Meraki, SonicWall.
@@ -223,12 +225,12 @@ const APPLIANCES = [
     tier: "midmarket", formFactor: "1u", gen: "Gen 1",
     fwThroughput: 30000, rfc2544: false,
     fwMethod: "HTTP 512KB, no security",
-    ipsThroughput: 6000, tlsInspection: 1100,
-    threatProtection: 5000, ipsecVPN: 17000,
+    ipsThroughput: 6000, tlsInspection: 2000,
+    threatProtection: 5600, ipsecVPN: 17000,
     maxSessions: 6500000,
-    ports: "10x GE RJ45, 2x 10GE SFP+, 1x SFP", expansionSlots: 1,
+    ports: "8x GE RJ45, 2x SFP", expansionSlots: 1,
     moduleOptions: "Flexi Port modules (GE/SFP/SFP+)", wifi: "None",
-    ha: true, redundantPower: true, formFactorDetail: "1U Short",
+    ha: true, redundantPower: true, formFactorDetail: "1U Short (1 bypass pair, optional external 2nd PSU)",
     notes: "Dual-CPU + Marvell NPU. FW = HTTP 512KB no security. IPS/Threat/TLS with Xstream DPI. NGFW = 5,200 Mbps.",
     datasheet: "https://www.sophos.com/en-us/products/next-gen-firewall/xgs-1u-distributed-edge-firewalls",
   },
@@ -237,12 +239,12 @@ const APPLIANCES = [
     tier: "midmarket", formFactor: "1u", gen: "Gen 1",
     fwThroughput: 39000, rfc2544: false,
     fwMethod: "HTTP 512KB, no security",
-    ipsThroughput: 7000, tlsInspection: 1450,
-    threatProtection: 5500, ipsecVPN: 20500,
+    ipsThroughput: 7000, tlsInspection: 2100,
+    threatProtection: 5900, ipsecVPN: 20500,
     maxSessions: 6500000,
-    ports: "10x GE RJ45, 2x 10GE SFP+, 1x SFP", expansionSlots: 1,
+    ports: "8x GE RJ45, 2x SFP", expansionSlots: 1,
     moduleOptions: "Flexi Port modules", wifi: "None",
-    ha: true, redundantPower: true, formFactorDetail: "1U Short",
+    ha: true, redundantPower: true, formFactorDetail: "1U Short (1 bypass pair, optional external 2nd PSU)",
     notes: "Dual-CPU + Marvell NPU. FW = HTTP 512KB no security. IPS/Threat/TLS with Xstream DPI.",
     datasheet: "https://www.sophos.com/en-us/products/next-gen-firewall/xgs-1u-distributed-edge-firewalls",
   },
@@ -251,12 +253,12 @@ const APPLIANCES = [
     tier: "midmarket", formFactor: "1u", gen: "Gen 1",
     fwThroughput: 47000, rfc2544: false,
     fwMethod: "HTTP 512KB, no security",
-    ipsThroughput: 10500, tlsInspection: 2470,
-    threatProtection: 7400, ipsecVPN: 25000,
+    ipsThroughput: 10500, tlsInspection: 3200,
+    threatProtection: 8300, ipsecVPN: 25000,
     maxSessions: null,
-    ports: "12x GE RJ45, 4x 10GE SFP+, 1x SFP", expansionSlots: 1,
+    ports: "8x GE RJ45, 2x SFP, 2x 10GE SFP+", expansionSlots: 1,
     moduleOptions: "Flexi Port modules", wifi: "None",
-    ha: true, redundantPower: true, formFactorDetail: "1U Short",
+    ha: true, redundantPower: true, formFactorDetail: "1U Short (1 bypass pair, optional external 2nd PSU)",
     notes: "Dual-CPU + Marvell NPU. FW = HTTP 512KB no security. IPS/Threat/TLS with Xstream DPI.",
     datasheet: "https://www.sophos.com/en-us/products/next-gen-firewall/xgs-1u-distributed-edge-firewalls",
   },
@@ -265,12 +267,12 @@ const APPLIANCES = [
     tier: "midmarket", formFactor: "1u", gen: "Gen 1",
     fwThroughput: 58000, rfc2544: false,
     fwMethod: "HTTP 512KB, no security",
-    ipsThroughput: 14000, tlsInspection: 3130,
-    threatProtection: 10000, ipsecVPN: 31100,
+    ipsThroughput: 14000, tlsInspection: 3700,
+    threatProtection: 12000, ipsecVPN: 31100,
     maxSessions: null,
-    ports: "12x GE RJ45, 4x 10GE SFP+, 1x SFP", expansionSlots: 1,
+    ports: "8x GE RJ45, 2x SFP, 2x 10GE SFP+", expansionSlots: 1,
     moduleOptions: "Flexi Port modules", wifi: "None",
-    ha: true, redundantPower: true, formFactorDetail: "1U Short",
+    ha: true, redundantPower: true, formFactorDetail: "1U Short (1 bypass pair, optional external 2nd PSU)",
     notes: "Dual-CPU + Marvell NPU. FW = HTTP 512KB no security. IPS/Threat/TLS with Xstream DPI.",
     datasheet: "https://www.sophos.com/en-us/products/next-gen-firewall/xgs-1u-distributed-edge-firewalls",
   },
@@ -279,12 +281,12 @@ const APPLIANCES = [
     tier: "enterprise", formFactor: "1u", gen: "Gen 1",
     fwThroughput: 75000, rfc2544: false,
     fwMethod: "HTTP 512KB, no security",
-    ipsThroughput: 29500, tlsInspection: 8000,
-    threatProtection: 25200, ipsecVPN: 62500,
+    ipsThroughput: 29500, tlsInspection: 9000,
+    threatProtection: 28000, ipsecVPN: 62500,
     maxSessions: null,
-    ports: "12x GE RJ45, 4x 10GE SFP+, 2x 25GE SFP28", expansionSlots: 2,
+    ports: "4x GE RJ45, 4x 2.5GE RJ45, 4x 10GE SFP+", expansionSlots: 2,
     moduleOptions: "Flexi Port modules (high-density)", wifi: "None",
-    ha: true, redundantPower: true, formFactorDetail: "1U Long",
+    ha: true, redundantPower: true, formFactorDetail: "1U Long (2 bypass pairs, optional external 2nd PSU)",
     notes: "Dual-CPU + Marvell NPU ECC RAM. FW = HTTP 512KB no security. IPS/Threat/TLS with Xstream DPI.",
     datasheet: "https://www.sophos.com/en-us/products/next-gen-firewall/xgs-1u-distributed-edge-firewalls",
   },
@@ -294,11 +296,11 @@ const APPLIANCES = [
     fwThroughput: 80000, rfc2544: false,
     fwMethod: "HTTP 512KB, no security",
     ipsThroughput: 36500, tlsInspection: 10600,
-    threatProtection: 31850, ipsecVPN: 75550,
+    threatProtection: 34750, ipsecVPN: 75550,
     maxSessions: null,
-    ports: "12x GE RJ45, 4x 10GE SFP+, 2x 25GE SFP28", expansionSlots: 2,
+    ports: "4x GE RJ45, 4x 2.5GE RJ45, 4x 10GE SFP+", expansionSlots: 2,
     moduleOptions: "Flexi Port modules (high-density)", wifi: "None",
-    ha: true, redundantPower: true, formFactorDetail: "1U Long (dual SSD RAID)",
+    ha: true, redundantPower: true, formFactorDetail: "1U Long (dual SSD RAID, 2 bypass pairs, optional internal 2nd PSU)",
     notes: "Dual-CPU + Marvell NPU ECC RAM. Dual SSD RAID. FW = HTTP 512KB no security. IPS/Threat/TLS with Xstream DPI.",
     datasheet: "https://www.sophos.com/en-us/products/next-gen-firewall/xgs-1u-distributed-edge-firewalls",
   },
